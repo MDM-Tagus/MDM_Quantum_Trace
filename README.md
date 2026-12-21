@@ -30,30 +30,6 @@ git clone --branch test --single-branch https://github.com/MDM-Tagus/MDM_Quantum
 cd JunctionX-Projeto
 ```
 
-### Check the current Docker configuration
-
-Before building, check these existing configuration inconsistencies:
-
-1. In `entrypoint.sh`, change the classifier output from `output/result.json` to **`output/results.json`**:
-
-   ```sh
-   python classifier.py output output/results.json ${CLASSIFIER_FLAGS:-}
-   ```
-
-   The dashboard and upload pipeline use the plural filename. Remove or move any old `output/result.json` before rerunning, so it is not merged as another scanner input.
-
-2. MongoDB is optional. Compose currently sets `MONGO_URI`, but the application reads **`MONGODB_URI`**. To enable synchronization to the included MongoDB service, replace that environment entry in `docker-compose.yml` with:
-
-   ```yaml
-   MONGODB_URI: mongodb://mongo:27017
-   ```
-
-   Without `MONGODB_URI`, synchronization is skipped and JSON-based reports still work. `MONGODB_DB` and `MONGODB_COLLECTION` optionally override the defaults `quantumtrace` and `findings`.
-
-3. The current Compose file mounts `/var/run/docker.sock` into the app. The implemented scans do not need it. Remove that volume entry unless you intentionally require host Docker access: it grants extensive control over the host.
-
-These are configuration checks, not changes performed by this README update.
-
 ### Start
 
 ```bash
