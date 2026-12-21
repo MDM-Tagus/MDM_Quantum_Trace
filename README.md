@@ -26,7 +26,7 @@ Install Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin 
 The following instructions use the `test` branch, which contains the reviewed final application and Docker setup.
 
 ```bash
-git clone --branch test --single-branch https://github.com/EnzoEitzen/JunctionX-Projeto.git
+git clone --branch test --single-branch https://github.com/MDM-Tagus/MDM_Quantum_Trace.git
 cd JunctionX-Projeto
 ```
 
