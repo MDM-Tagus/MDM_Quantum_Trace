@@ -14,8 +14,8 @@ echo "==> 3/4 code_scanner"
 python code_scanner.py data/sample-repos output/code_scanner_output.json
 
 echo "==> 4/4 classifier"
-# CLASSIFIER_FLAGS is passed as an env var, e.g. -e CLASSIFIER_FLAGS="--strict"
-python classifier.py output output/result.json ${CLASSIFIER_FLAGS:-}
+# CLASSIFIER_FLAGS is passed as an env var, e.g. -e CLASSIFIER_FLAGS="--no-mongo"
+python classifier.py output output/results.json ${CLASSIFIER_FLAGS:-}
 
 echo "==> Starting dashboard"
 exec streamlit run app.py --server.address=0.0.0.0 --server.port=8501

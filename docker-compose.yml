@@ -4,8 +4,8 @@ services:
     ports:
       - "8501:8501"
     environment:
-      # App code should read MONGO_URI; falls back to localhost for non-Docker runs
-      MONGO_URI: mongodb://mongo:27017
+      # Mongo sync is enabled when MONGODB_URI is set
+      MONGODB_URI: mongodb://mongo:27017
       # Extra flags passed to classifier.py (leave empty if none)
       CLASSIFIER_FLAGS: ""
     volumes:
@@ -13,16 +13,24 @@ services:
       - ./data:/app/data:ro
       # Persist pipeline output (output/*.json) on the host
       - ./output:/app/output
-      # Lets the app's docker Python SDK talk to the host Docker daemon
-      - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
-      - mongo
+      mongo:
+        condition: service_healthy
     restart: unless-stopped
 
   mongo:
+
     image: mongo:7
+
     volumes:
       - mongo-data:/data/db
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
     restart: unless-stopped
 
 volumes:
